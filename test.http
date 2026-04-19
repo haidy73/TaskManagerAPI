@@ -1,0 +1,72 @@
+### Create Task - Invalid: Title is blank
+POST http://localhost:8080/api/tasks
+Content-Type: application/json
+
+{
+    "title": "",
+    "description": "Empty title test",
+    "dueDate": "2026-12-31T23:59:59"
+}
+
+### Create Task - Invalid: Date is in the past
+POST http://localhost:8080/api/tasks
+Content-Type: application/json
+
+{
+    "title": "Time Traveler Task",
+    "description": "This should fail because the date is 2020",
+    "isCompleted": false,
+    "dueDate": "2020-01-01T10:00:00"
+}
+
+### Create Task - Invalid: Title too long
+POST http://localhost:8080/api/tasks
+Content-Type: application/json
+
+{
+    "title": "This title is intentionally made to be extremely long to test if the @Size annotation in our DTO actually restricts input as expected for database safety",
+    "description": "Too long title test",
+    "dueDate": "2026-12-31T23:59:59"
+}
+
+### Create Task - Valid
+POST http://localhost:8080/api/tasks
+Content-Type: application/json
+
+{
+    "title": "Time Traveler Task",
+    "description": "This should fail because the date is 2020",
+    "isCompleted": false,
+    "dueDate": "2027-01-01T10:00:00"
+}
+
+### Get Task by ID - Valid
+GET http://localhost:8080/api/tasks/1
+
+### Get Task by ID - Invalid: ID does not exist
+GET http://localhost:8080/api/tasks/9999
+
+### Update Task - Valid: Change status to completed
+PUT http://localhost:8080/api/tasks/1
+Content-Type: application/json
+
+{
+    "title": "Updated Task Title",
+    "description": "Updated Description",
+    "isCompleted": true,
+    "dueDate": "2026-05-01T12:00:00"
+}
+
+### Update Task - Invalid: Wrong ID in URL
+PUT http://localhost:8080/api/tasks/888
+Content-Type: application/json
+
+{
+    "title": "Ghost Task",
+    "description": "Trying to update something that isn't there",
+    "dueDate": "2026-05-01T12:00:00"
+}
+
+### Delete Task - Valid
+DELETE http://localhost:8080/api/tasks/1
+
